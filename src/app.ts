@@ -19,6 +19,7 @@ import { permissionRoutes } from "./modules/permissions/routes";
 import { roleRoutes } from "./modules/roles/routes";
 import { userSettingsRoutes } from "./modules/user-settings/routes";
 import { adminSettingsRoutes } from "./modules/admin-settings/routes";
+import { healthRoutes } from "./modules/health/routes";
 
 export async function buildApp() {
   await initDb();
@@ -66,6 +67,7 @@ export async function buildApp() {
   });
 
   app.register(errorPlugin);
+  app.register(healthRoutes, { prefix: "/health" });
   app.register(authRoutes, { prefix: "/api/auth" });
   app.register(defaultsRoutes, { prefix: "/api/defaults" });
   app.register(roleRoutes, { prefix: "/api/roles" });

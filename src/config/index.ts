@@ -28,6 +28,11 @@ const EnvSchema = z.object({
   BCRYPT_ROUNDS: z.coerce.number().int().min(4).max(20).default(10),
 
   FILE_ACCESS_URL: z.string().min(1),
+
+  // Self health-ping: our public URL (Render sets RENDER_EXTERNAL_URL itself). Empty = no ping (e.g. local).
+  HEALTH_PING_URL: z.string().optional(),
+  RENDER_EXTERNAL_URL: z.string().optional(),
+  HEALTH_PING_INTERVAL_SECONDS: z.coerce.number().int().min(10).default(60),
 });
 
 const parsed = EnvSchema.safeParse(process.env);
@@ -74,6 +79,11 @@ export const config = Object.freeze({
   security: {
     jwtSecret: env.JWT_SECRET,
     bcryptSaltRounds: env.BCRYPT_ROUNDS,
+  },
+
+  healthPing: {
+    url: env.HEALTH_PING_URL || env.RENDER_EXTERNAL_URL || "",
+    intervalSeconds: env.HEALTH_PING_INTERVAL_SECONDS,
   },
 
   file: {
