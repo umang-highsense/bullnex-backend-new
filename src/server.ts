@@ -8,8 +8,6 @@ applyTimezone();
 async function startServer() {
   try {
     const app = await buildApp();
-    console.log(config.database, '------------>');
-    
     await app.listen({ port: config.app.port, host: '0.0.0.0' });
     console.log(`🚀 Server running at port ${config.app.port}`);
 
